@@ -1,0 +1,23 @@
+column,dtype,missing,missing_pct,unique
+ID,int64,0,0.0,496879
+Case Number,str,0,0.0,496829
+Date,str,0,0.0,251420
+Block,str,0,0.0,32418
+IUCR,str,0,0.0,353
+Primary Type,str,0,0.0,31
+Description,str,0,0.0,331
+Location Description,str,2412,0.004854300543995621,134
+Arrest,bool,0,0.0,2
+Domestic,bool,0,0.0,2
+Beat,int64,0,0.0,276
+District,int64,0,0.0,24
+Ward,float64,1,2.0125624145918827e-06,51
+Community Area,float64,16,3.2200998633470124e-05,78
+FBI Code,str,0,0.0,26
+X Coordinate,float64,4766,0.009591872467944912,58355
+Y Coordinate,float64,4766,0.009591872467944912,88325
+Year,int64,0,0.0,2
+Updated On,str,0,0.0,1526
+Latitude,float64,4766,0.009591872467944912,188888
+Longitude,float64,4766,0.009591872467944912,188873
+Location,str,4766,0.009591872467944912,188953

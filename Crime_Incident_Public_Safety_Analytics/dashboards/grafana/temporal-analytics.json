@@ -1,0 +1,521 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0,211,255,1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Incident volume over calendar time, weekday, hour, and derived time bands.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [
+        "crime-analytics"
+      ],
+      "title": "All Crime Analytics Dashboards",
+      "type": "dashboards"
+    }
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Monthly incident trend",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT toStartOfMonth(event_time) AS time,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) \n AND ('$crime_type' = 'All' OR crime_type = '$crime_type')\n AND ('$district' = 'All' OR district = '$district')\n AND ('$time_band' = 'All' OR time_band = '$time_band')\n GROUP BY time ORDER BY time",
+          "refId": "A",
+          "format": 0,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 3,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Incidents by hour",
+      "type": "barchart",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT toString(hour) AS Hour,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) \n AND ('$crime_type' = 'All' OR crime_type = '$crime_type')\n AND ('$district' = 'All' OR district = '$district')\n AND ('$time_band' = 'All' OR time_band = '$time_band')\n GROUP BY hour ORDER BY hour",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Day-of-week pattern",
+      "type": "barchart",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT multiIf(weekday=0,'Monday',weekday=1,'Tuesday',weekday=2,'Wednesday',weekday=3,'Thursday',weekday=4,'Friday',weekday=5,'Saturday','Sunday') AS Day,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) \n AND ('$crime_type' = 'All' OR crime_type = '$crime_type')\n AND ('$district' = 'All' OR district = '$district')\n AND ('$time_band' = 'All' OR time_band = '$time_band')\n GROUP BY weekday ORDER BY weekday",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Time-band distribution",
+      "type": "barchart",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT time_band AS `Time band`,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) \n AND ('$crime_type' = 'All' OR crime_type = '$crime_type')\n AND ('$district' = 'All' OR district = '$district')\n AND ('$time_band' = 'All' OR time_band = '$time_band')\n GROUP BY time_band ORDER BY Incidents DESC",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Month by time band",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT toMonth(event_time) AS Month,time_band AS `Time band`,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) \n AND ('$crime_type' = 'All' OR crime_type = '$crime_type')\n AND ('$district' = 'All' OR district = '$district')\n AND ('$time_band' = 'All' OR time_band = '$time_band')\n GROUP BY Month,time_band ORDER BY Month,time_band",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    }
+  ],
+  "refresh": "1h",
+  "schemaVersion": 39,
+  "tags": [
+    "crime-analytics",
+    "chicago",
+    "public-safety"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": "All",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "crime-clickhouse"
+        },
+        "definition": "SELECT DISTINCT crime_type FROM crime_analytics.incidents ORDER BY crime_type",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Crime type",
+        "multi": false,
+        "name": "crime_type",
+        "options": [],
+        "query": "SELECT DISTINCT crime_type FROM crime_analytics.incidents ORDER BY crime_type",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "All",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "crime-clickhouse"
+        },
+        "definition": "SELECT DISTINCT district FROM crime_analytics.incidents ORDER BY district",
+        "hide": 0,
+        "includeAll": true,
+        "label": "District",
+        "multi": false,
+        "name": "district",
+        "options": [],
+        "query": "SELECT DISTINCT district FROM crime_analytics.incidents ORDER BY district",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "All",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "crime-clickhouse"
+        },
+        "definition": "SELECT DISTINCT time_band FROM crime_analytics.incidents ORDER BY time_band",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Time band",
+        "multi": false,
+        "name": "time_band",
+        "options": [],
+        "query": "SELECT DISTINCT time_band FROM crime_analytics.incidents ORDER BY time_band",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "2024-01-01T00:00:00.000Z",
+    "to": "2026-01-01T00:00:00.000Z"
+  },
+  "timepicker": {},
+  "timezone": "America/Chicago",
+  "title": "Temporal Analytics",
+  "uid": "temporal-analytics",
+  "version": 1,
+  "weekStart": "monday"
+}

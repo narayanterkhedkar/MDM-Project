@@ -1,0 +1,15 @@
+{
+  "source_rows": 496879,
+  "selected_period_rows": 496879,
+  "date_parse_errors": 0,
+  "exact_duplicates_detected": 0,
+  "case_number_duplicates_detected": 50,
+  "curated_rows": 496879,
+  "missing_coordinates": 4766,
+  "missing_location_description": 2412,
+  "missing_community_area": 16,
+  "missing_district": 0,
+  "arrests": 74236,
+  "domestic": 92815,
+  "night": 129651
+}

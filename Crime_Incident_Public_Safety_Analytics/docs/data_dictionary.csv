@@ -1,0 +1,41 @@
+column,dtype
+ID,int64
+Case Number,object
+Date,datetime64[ns]
+Block,string
+IUCR,string
+Primary Type,string
+Description,string
+Location Description,string
+Arrest,bool
+Domestic,bool
+Beat,int64
+District,int64
+Ward,float64
+Community Area,float64
+FBI Code,string
+X Coordinate,float64
+Y Coordinate,float64
+Year,int64
+Updated On,object
+Latitude,float64
+Longitude,float64
+Location,object
+Hour,int32
+Minute,int32
+DayOfWeek,int32
+DayName,object
+Month,int32
+Quarter,int32
+Week,int64
+IsWeekend,bool
+TimeBand,object
+IsNightIncident,bool
+ArrestFlag,bool
+DomesticFlag,bool
+CrimeCategoryGroup,object
+LocationGroup,object
+CommunityAreaBand,object
+LatitudeBand,float64
+LongitudeBand,float64
+IncidentDensityBand,object

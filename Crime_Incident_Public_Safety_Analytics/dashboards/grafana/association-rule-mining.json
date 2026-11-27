@@ -1,0 +1,1283 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0,211,255,1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Full-data Apriori and FP-Growth results with support, confidence, lift, and category-filterable actual incident combinations.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [
+        "crime-analytics"
+      ],
+      "title": "All Crime Analytics Dashboards",
+      "type": "dashboards"
+    }
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Qualifying association rules",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT count() AS Value FROM crime_analytics.association_rules",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Frequent itemsets",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT sum(frequent_itemsets) AS Value FROM crime_analytics.association_run_metrics",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Algorithms evaluated",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT uniqExact(algorithm) AS Value FROM crime_analytics.association_run_metrics",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Minimum support",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT min(min_support) AS Value FROM crime_analytics.association_run_metrics",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Top 10 rules (support >= 1%)",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT rule_id AS `Rule ID`,antecedent AS Antecedent,consequent AS Consequent,round(support,4) AS Support,round(confidence,4) AS Confidence,round(lift,3) AS Lift,algorithm AS Algorithm,interpretation AS Interpretation FROM crime_analytics.association_rules WHERE support>=0.01 \n AND ('$algorithm' = 'All' OR algorithm = '$algorithm')\n AND ('$crime_type' = 'All' OR crime_type_filter IN ('All','$crime_type') OR position(antecedent,concat('Crime:','$crime_type')) > 0 OR position(consequent,concat('Crime:','$crime_type')) > 0)\n AND ('$district' = 'All' OR district_filter IN ('All','$district') OR position(antecedent,concat('District:','$district')) > 0 OR position(consequent,concat('District:','$district')) > 0)\n AND ('$time_band' = 'All' OR time_band_filter IN ('All','$time_band') OR position(antecedent,concat('Time:','$time_band')) > 0 OR position(consequent,concat('Time:','$time_band')) > 0)\n ORDER BY support DESC,confidence DESC LIMIT 10",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Top 20 rules",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT rule_id AS `Rule ID`,antecedent AS Antecedent,consequent AS Consequent,round(support,4) AS Support,round(confidence,4) AS Confidence,round(lift,3) AS Lift,algorithm AS Algorithm FROM crime_analytics.association_rules WHERE support>=0.01 \n AND ('$algorithm' = 'All' OR algorithm = '$algorithm')\n AND ('$crime_type' = 'All' OR crime_type_filter IN ('All','$crime_type') OR position(antecedent,concat('Crime:','$crime_type')) > 0 OR position(consequent,concat('Crime:','$crime_type')) > 0)\n AND ('$district' = 'All' OR district_filter IN ('All','$district') OR position(antecedent,concat('District:','$district')) > 0 OR position(consequent,concat('District:','$district')) > 0)\n AND ('$time_band' = 'All' OR time_band_filter IN ('All','$time_band') OR position(antecedent,concat('Time:','$time_band')) > 0 OR position(consequent,concat('Time:','$time_band')) > 0)\n ORDER BY support DESC,confidence DESC LIMIT 20",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Apriori versus FP-Growth",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT algorithm AS Algorithm,execution_seconds AS `Execution seconds`,frequent_itemsets AS `Frequent itemsets`,rules_discovered AS Rules,memory_mb AS `Memory MB`,min_support AS `Minimum support`,min_confidence AS `Minimum confidence` FROM crime_analytics.association_run_metrics ORDER BY algorithm",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Support distribution",
+      "type": "barchart",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT round(support,2) AS Support,count() AS Rules FROM crime_analytics.association_rules WHERE support>=0.01 \n AND ('$algorithm' = 'All' OR algorithm = '$algorithm')\n AND ('$crime_type' = 'All' OR crime_type_filter IN ('All','$crime_type') OR position(antecedent,concat('Crime:','$crime_type')) > 0 OR position(consequent,concat('Crime:','$crime_type')) > 0)\n AND ('$district' = 'All' OR district_filter IN ('All','$district') OR position(antecedent,concat('District:','$district')) > 0 OR position(consequent,concat('District:','$district')) > 0)\n AND ('$time_band' = 'All' OR time_band_filter IN ('All','$time_band') OR position(antecedent,concat('Time:','$time_band')) > 0 OR position(consequent,concat('Time:','$time_band')) > 0)\n GROUP BY Support ORDER BY Support",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Confidence distribution",
+      "type": "barchart",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT round(confidence,2) AS Confidence,count() AS Rules FROM crime_analytics.association_rules WHERE support>=0.01 \n AND ('$algorithm' = 'All' OR algorithm = '$algorithm')\n AND ('$crime_type' = 'All' OR crime_type_filter IN ('All','$crime_type') OR position(antecedent,concat('Crime:','$crime_type')) > 0 OR position(consequent,concat('Crime:','$crime_type')) > 0)\n AND ('$district' = 'All' OR district_filter IN ('All','$district') OR position(antecedent,concat('District:','$district')) > 0 OR position(consequent,concat('District:','$district')) > 0)\n AND ('$time_band' = 'All' OR time_band_filter IN ('All','$time_band') OR position(antecedent,concat('Time:','$time_band')) > 0 OR position(consequent,concat('Time:','$time_band')) > 0)\n GROUP BY Confidence ORDER BY Confidence",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Lift distribution",
+      "type": "barchart",
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT round(lift,2) AS Lift,count() AS Rules FROM crime_analytics.association_rules WHERE support>=0.01 \n AND ('$algorithm' = 'All' OR algorithm = '$algorithm')\n AND ('$crime_type' = 'All' OR crime_type_filter IN ('All','$crime_type') OR position(antecedent,concat('Crime:','$crime_type')) > 0 OR position(consequent,concat('Crime:','$crime_type')) > 0)\n AND ('$district' = 'All' OR district_filter IN ('All','$district') OR position(antecedent,concat('District:','$district')) > 0 OR position(consequent,concat('District:','$district')) > 0)\n AND ('$time_band' = 'All' OR time_band_filter IN ('All','$time_band') OR position(antecedent,concat('Time:','$time_band')) > 0 OR position(consequent,concat('Time:','$time_band')) > 0)\n GROUP BY Lift ORDER BY Lift",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "title": "Crime type and location combinations",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT crime_type AS `Crime type`,location_description AS `Location description`,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) AND ('$crime_type'='All' OR crime_type='$crime_type') AND ('$district'='All' OR district='$district') AND ('$time_band'='All' OR time_band='$time_band') GROUP BY crime_type,location_description ORDER BY Incidents DESC LIMIT 30",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 12,
+      "title": "Crime type and time-band combinations",
+      "type": "table",
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT crime_type AS `Crime type`,time_band AS `Time band`,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) AND ('$crime_type'='All' OR crime_type='$crime_type') AND ('$district'='All' OR district='$district') AND ('$time_band'='All' OR time_band='$time_band') GROUP BY crime_type,time_band ORDER BY Incidents DESC LIMIT 30",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "District and crime type combinations",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 49,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT district,crime_type AS `Crime type`,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) AND ('$crime_type'='All' OR crime_type='$crime_type') AND ('$district'='All' OR district='$district') AND ('$time_band'='All' OR time_band='$time_band') GROUP BY district,crime_type ORDER BY Incidents DESC LIMIT 30",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "Weekday and weekend split (mutually exclusive)",
+      "type": "barchart",
+      "gridPos": {
+        "x": 12,
+        "y": 49,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT if(is_weekend=1,'Weekend','Weekday') AS `Day type`,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) AND ('$crime_type'='All' OR crime_type='$crime_type') AND ('$district'='All' OR district='$district') AND ('$time_band'='All' OR time_band='$time_band') GROUP BY is_weekend ORDER BY is_weekend",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "Domestic and non-domestic split",
+      "type": "barchart",
+      "gridPos": {
+        "x": 0,
+        "y": 58,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT if(domestic=1,'Domestic','Non-domestic') AS `Domestic flag`,count() AS Incidents FROM crime_analytics.incidents WHERE $__timeFilter(event_time) AND ('$crime_type'='All' OR crime_type='$crime_type') AND ('$district'='All' OR district='$district') AND ('$time_band'='All' OR time_band='$time_band') GROUP BY domestic ORDER BY domestic",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "custom": {
+            "axisBorderShow": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 82,
+            "gradientMode": "none",
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "barRadius": 0.1,
+        "barWidth": 0.8,
+        "fullHeight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "title": "Frequent itemsets",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 66,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "crime-clickhouse"
+          },
+          "rawSql": "SELECT algorithm AS Algorithm,itemset_size AS Size,itemset AS Itemset,round(support,4) AS Support FROM crime_analytics.association_itemsets WHERE support>=0.01 ORDER BY support DESC LIMIT 100",
+          "refId": "A",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "fields": [],
+              "limit": 1000,
+              "mode": "list"
+            }
+          },
+          "queryType": "sql"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 17,
+      "title": "Mining method",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 75,
+        "w": 24,
+        "h": 3
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "crime-clickhouse"
+      },
+      "description": "",
+      "pluginVersion": "13.3.2",
+      "options": {
+        "content": "Apriori and FP-Growth were run on the full curated dataset with support >= 1%, confidence >= 25%, and maximum itemset size 3. Rules below 1% support are excluded to avoid overstating low-support, high-lift patterns. Weekend/weekday and domestic/non-domestic are mutually exclusive categories, so they are shown as distributions, not association rules. Memory use was not measured.",
+        "mode": "markdown"
+      }
+    }
+  ],
+  "refresh": "1h",
+  "schemaVersion": 39,
+  "tags": [
+    "crime-analytics",
+    "chicago",
+    "public-safety"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": "All",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "crime-clickhouse"
+        },
+        "definition": "SELECT DISTINCT crime_type FROM crime_analytics.incidents ORDER BY crime_type",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Crime type",
+        "multi": false,
+        "name": "crime_type",
+        "options": [],
+        "query": "SELECT DISTINCT crime_type FROM crime_analytics.incidents ORDER BY crime_type",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "All",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "crime-clickhouse"
+        },
+        "definition": "SELECT DISTINCT district FROM crime_analytics.incidents ORDER BY district",
+        "hide": 0,
+        "includeAll": true,
+        "label": "District",
+        "multi": false,
+        "name": "district",
+        "options": [],
+        "query": "SELECT DISTINCT district FROM crime_analytics.incidents ORDER BY district",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "All",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "crime-clickhouse"
+        },
+        "definition": "SELECT DISTINCT time_band FROM crime_analytics.incidents ORDER BY time_band",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Time band",
+        "multi": false,
+        "name": "time_band",
+        "options": [],
+        "query": "SELECT DISTINCT time_band FROM crime_analytics.incidents ORDER BY time_band",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "All",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "crime-clickhouse"
+        },
+        "definition": "SELECT DISTINCT algorithm FROM crime_analytics.association_run_metrics ORDER BY algorithm",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Algorithm",
+        "multi": false,
+        "name": "algorithm",
+        "options": [],
+        "query": "SELECT DISTINCT algorithm FROM crime_analytics.association_run_metrics ORDER BY algorithm",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "2024-01-01T00:00:00.000Z",
+    "to": "2026-01-01T00:00:00.000Z"
+  },
+  "timepicker": {},
+  "timezone": "America/Chicago",
+  "title": "Association Rule Mining",
+  "uid": "association-rule-mining",
+  "version": 1,
+  "weekStart": "monday"
+}

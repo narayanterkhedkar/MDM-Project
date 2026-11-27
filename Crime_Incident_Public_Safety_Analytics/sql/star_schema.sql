@@ -1,0 +1,8 @@
+CREATE TABLE dim_date(date_key INT PRIMARY KEY,full_date DATE UNIQUE,day INT,day_name TEXT,week INT,month INT,quarter INT,year INT,is_weekend BOOLEAN);
+CREATE TABLE dim_time(time_key INT PRIMARY KEY,hour INT,minute INT,time_band TEXT,UNIQUE(hour,minute));
+CREATE TABLE dim_crime_type(crime_type_key BIGSERIAL PRIMARY KEY,iucr TEXT,primary_type TEXT,description TEXT,fbi_code TEXT);
+CREATE TABLE dim_location(location_key BIGSERIAL PRIMARY KEY,district TEXT,beat TEXT,ward TEXT,community_area TEXT,location_description TEXT,latitude_band NUMERIC,longitude_band NUMERIC);
+CREATE TABLE dim_incident_context(context_key BIGSERIAL PRIMARY KEY,domestic_flag BOOLEAN,arrest_flag BOOLEAN,night_flag BOOLEAN);
+CREATE TABLE fact_crime_incident(incident_key BIGSERIAL PRIMARY KEY,source_id TEXT UNIQUE,date_key INT REFERENCES dim_date,time_key INT REFERENCES dim_time,crime_type_key BIGINT REFERENCES dim_crime_type,location_key BIGINT REFERENCES dim_location,context_key BIGINT REFERENCES dim_incident_context,incident_count INT DEFAULT 1,arrest_count INT DEFAULT 0,domestic_incident_count INT DEFAULT 0,night_incident_count INT DEFAULT 0,batch_id TEXT NOT NULL DEFAULT 'INITIAL_LOAD',load_timestamp TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX idx_fact_date ON fact_crime_incident(date_key); CREATE INDEX idx_fact_location ON fact_crime_incident(location_key); CREATE INDEX idx_fact_crime ON fact_crime_incident(crime_type_key);
+CREATE TABLE fact_area_daily_public_safety(date_key INT REFERENCES dim_date,district TEXT,community_area TEXT,incident_count BIGINT,arrest_count BIGINT,domestic_count BIGINT,night_count BIGINT,distinct_crime_types INT,PRIMARY KEY(date_key,district,community_area));

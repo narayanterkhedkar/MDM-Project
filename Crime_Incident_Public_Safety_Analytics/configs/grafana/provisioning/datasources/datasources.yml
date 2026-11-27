@@ -1,0 +1,31 @@
+apiVersion: 1
+
+datasources:
+  - name: Crime ClickHouse
+    type: grafana-clickhouse-datasource
+    uid: crime-clickhouse
+    access: proxy
+    jsonData:
+      defaultDatabase: crime_analytics
+      port: 8123
+      server: clickhouse
+      protocol: http
+      username: $CLICKHOUSE_USER
+      tlsSkipVerify: false
+    secureJsonData:
+      password: $CLICKHOUSE_PASSWORD
+    editable: true
+  - name: Crime PostgreSQL
+    type: postgres
+    uid: crime-postgres
+    url: postgres:5432
+    user: crime
+    jsonData:
+      database: chicago_crime_dw
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+      schema: dw
+    secureJsonData:
+      password: crime
+    editable: true

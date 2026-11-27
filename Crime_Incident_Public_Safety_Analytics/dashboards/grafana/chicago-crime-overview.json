@@ -1,0 +1,711 @@
+{
+    "__inputs":  [
+
+                 ],
+    "__requires":  [
+                       {
+                           "id":  "grafana-clickhouse-datasource",
+                           "name":  "ClickHouse",
+                           "type":  "datasource",
+                           "version":  "4.24.0"
+                       },
+                       {
+                           "id":  "stat",
+                           "name":  "Stat",
+                           "type":  "panel",
+                           "version":  ""
+                       },
+                       {
+                           "id":  "timeseries",
+                           "name":  "Time series",
+                           "type":  "panel",
+                           "version":  ""
+                       },
+                       {
+                           "id":  "barchart",
+                           "name":  "Bar chart",
+                           "type":  "panel",
+                           "version":  ""
+                       }
+                   ],
+    "annotations":  {
+                        "list":  [
+                                     {
+                                         "builtIn":  1,
+                                         "datasource":  {
+                                                            "type":  "grafana",
+                                                            "uid":  "-- Grafana --"
+                                                        },
+                                         "enable":  true,
+                                         "hide":  true,
+                                         "iconColor":  "rgba(0, 211, 255, 1)",
+                                         "name":  "Annotations \u0026 Alerts",
+                                         "type":  "dashboard"
+                                     }
+                                 ]
+                    },
+    "description":  "Executive overview of reported Chicago crime incidents. Descriptive historical analysis only; not a predictive-policing or measure of population-adjusted risk.",
+    "editable":  true,
+    "fiscalYearStartMonth":  0,
+    "graphTooltip":  1,
+    "id":  null,
+    "links":  [
+
+              ],
+    "liveNow":  false,
+    "panels":  [
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  0,
+                                       "y":  0
+                                   },
+                       "id":  1,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "area",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  1,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT count() AS \"Reported incidents\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Reported incidents",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  6,
+                                       "y":  0
+                                   },
+                       "id":  2,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "area",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  1,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT round(100.0 * sum(arrested) / count(), 1) AS \"Arrest rate\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Arrest rate",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "orange",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  12,
+                                       "y":  0
+                                   },
+                       "id":  3,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "area",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  1,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT round(100.0 * sum(domestic) / count(), 1) AS \"Domestic incidents\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Domestic incident share",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "purple",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  18,
+                                       "y":  0
+                                   },
+                       "id":  4,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "area",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  1,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT round(100.0 * sum(is_night) / count(), 1) AS \"Night incidents\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Night-time incident share",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "palette-classic"
+                                                                      },
+                                                            "custom":  {
+                                                                           "axisBorderShow":  false,
+                                                                           "axisCenteredZero":  false,
+                                                                           "axisColorMode":  "text",
+                                                                           "axisLabel":  "Incidents",
+                                                                           "axisPlacement":  "auto",
+                                                                           "barAlignment":  0,
+                                                                           "drawStyle":  "line",
+                                                                           "fillOpacity":  18,
+                                                                           "gradientMode":  "opacity",
+                                                                           "hideFrom":  {
+                                                                                            "legend":  false,
+                                                                                            "tooltip":  false,
+                                                                                            "viz":  false
+                                                                                        },
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "lineWidth":  2,
+                                                                           "pointSize":  4,
+                                                                           "scaleDistribution":  {
+                                                                                                     "type":  "linear"
+                                                                                                 },
+                                                                           "showPoints":  "never",
+                                                                           "spanNulls":  false,
+                                                                           "stacking":  {
+                                                                                            "group":  "A",
+                                                                                            "mode":  "none"
+                                                                                        },
+                                                                           "thresholdsStyle":  {
+                                                                                                   "mode":  "off"
+                                                                                               }
+                                                                       },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  9,
+                                       "w":  16,
+                                       "x":  0,
+                                       "y":  4
+                                   },
+                       "id":  5,
+                       "options":  {
+                                       "legend":  {
+                                                      "calcs":  [
+                                                                    "sum"
+                                                                ],
+                                                      "displayMode":  "list",
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi",
+                                                       "sort":  "desc"
+                                                   }
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  0,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT toStartOfMonth(event_time) AS time, count() AS \"Incidents\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)\nGROUP BY time\nORDER BY time",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Incident volume by month",
+                       "type":  "timeseries"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "palette-classic"
+                                                                      },
+                                                            "custom":  {
+                                                                           "axisBorderShow":  false,
+                                                                           "axisColorMode":  "text",
+                                                                           "axisLabel":  "Incidents",
+                                                                           "axisPlacement":  "auto",
+                                                                           "fillOpacity":  80,
+                                                                           "gradientMode":  "none",
+                                                                           "hideFrom":  {
+                                                                                            "legend":  false,
+                                                                                            "tooltip":  false,
+                                                                                            "viz":  false
+                                                                                        },
+                                                                           "lineWidth":  1,
+                                                                           "scaleDistribution":  {
+                                                                                                     "type":  "linear"
+                                                                                                 }
+                                                                       },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  9,
+                                       "w":  8,
+                                       "x":  16,
+                                       "y":  4
+                                   },
+                       "id":  6,
+                       "options":  {
+                                       "barRadius":  0.1,
+                                       "barWidth":  0.8,
+                                       "fullHeight":  false,
+                                       "groupWidth":  0.7,
+                                       "legend":  {
+                                                      "showLegend":  false
+                                                  },
+                                       "orientation":  "horizontal",
+                                       "showValue":  "always",
+                                       "stacking":  "none",
+                                       "tooltip":  {
+                                                       "mode":  "single",
+                                                       "sort":  "desc"
+                                                   },
+                                       "xTickLabelRotation":  0,
+                                       "xTickLabelSpacing":  0
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  1,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT crime_type AS \"Crime type\", count() AS \"Incidents\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)\nGROUP BY crime_type\nORDER BY \"Incidents\" DESC\nLIMIT 10",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Top reported crime types",
+                       "type":  "barchart"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "palette-classic"
+                                                                      },
+                                                            "custom":  {
+                                                                           "axisBorderShow":  false,
+                                                                           "axisColorMode":  "text",
+                                                                           "axisLabel":  "Incidents",
+                                                                           "axisPlacement":  "auto",
+                                                                           "fillOpacity":  80,
+                                                                           "gradientMode":  "none",
+                                                                           "hideFrom":  {
+                                                                                            "legend":  false,
+                                                                                            "tooltip":  false,
+                                                                                            "viz":  false
+                                                                                        },
+                                                                           "lineWidth":  1,
+                                                                           "scaleDistribution":  {
+                                                                                                     "type":  "linear"
+                                                                                                 }
+                                                                       },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  8,
+                                       "w":  12,
+                                       "x":  0,
+                                       "y":  13
+                                   },
+                       "id":  7,
+                       "options":  {
+                                       "barRadius":  0.1,
+                                       "barWidth":  0.8,
+                                       "fullHeight":  false,
+                                       "groupWidth":  0.7,
+                                       "legend":  {
+                                                      "showLegend":  false
+                                                  },
+                                       "orientation":  "horizontal",
+                                       "showValue":  "auto",
+                                       "stacking":  "none",
+                                       "tooltip":  {
+                                                       "mode":  "single",
+                                                       "sort":  "desc"
+                                                   },
+                                       "xTickLabelRotation":  0,
+                                       "xTickLabelSpacing":  0
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  1,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT concat(\u0027District \u0027, district) AS \"District\", count() AS \"Incidents\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)\nGROUP BY district\nORDER BY \"Incidents\" DESC\nLIMIT 10",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Highest-volume districts",
+                       "type":  "barchart"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-clickhouse-datasource",
+                                          "uid":  "crime-clickhouse"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "palette-classic"
+                                                                      },
+                                                            "custom":  {
+                                                                           "axisBorderShow":  false,
+                                                                           "axisColorMode":  "text",
+                                                                           "axisLabel":  "Incidents",
+                                                                           "axisPlacement":  "auto",
+                                                                           "fillOpacity":  80,
+                                                                           "gradientMode":  "none",
+                                                                           "hideFrom":  {
+                                                                                            "legend":  false,
+                                                                                            "tooltip":  false,
+                                                                                            "viz":  false
+                                                                                        },
+                                                                           "lineWidth":  1,
+                                                                           "scaleDistribution":  {
+                                                                                                     "type":  "linear"
+                                                                                                 }
+                                                                       },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  8,
+                                       "w":  12,
+                                       "x":  12,
+                                       "y":  13
+                                   },
+                       "id":  8,
+                       "options":  {
+                                       "barRadius":  0.1,
+                                       "barWidth":  0.8,
+                                       "fullHeight":  false,
+                                       "groupWidth":  0.7,
+                                       "legend":  {
+                                                      "showLegend":  false
+                                                  },
+                                       "orientation":  "horizontal",
+                                       "showValue":  "auto",
+                                       "stacking":  "none",
+                                       "tooltip":  {
+                                                       "mode":  "single",
+                                                       "sort":  "desc"
+                                                   },
+                                       "xTickLabelRotation":  0,
+                                       "xTickLabelSpacing":  0
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-clickhouse-datasource",
+                                                              "uid":  "crime-clickhouse"
+                                                          },
+                                           "format":  1,
+                                           "queryType":  "sql",
+                                           "rawSql":  "SELECT toString(hour) AS \"Hour (0-23)\", count() AS \"Incidents\"\nFROM crime_analytics.incidents\nWHERE $__timeFilter(event_time)\nGROUP BY hour\nORDER BY hour",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "When incidents are reported",
+                       "type":  "barchart"
+                   },
+                   {
+                       "gridPos":  {
+                                       "h":  3,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  21
+                                   },
+                       "id":  9,
+                       "options":  {
+                                       "content":  "**Reading this dashboard:** Counts describe reported Chicago incidents from 2024â2025; they are not population-adjusted rates or forecasts. Arrest, domestic, and night-time figures are shares of incidents in the selected date range. Historical replay is simulated, not live.",
+                                       "mode":  "markdown"
+                                   },
+                       "pluginVersion":  "13.3.2",
+                       "title":  "Data notes",
+                       "type":  "text"
+                   }
+               ],
+    "refresh":  "1h",
+    "schemaVersion":  39,
+    "tags":  [
+                 "chicago",
+                 "public-safety",
+                 "crime-incidents"
+             ],
+    "templating":  {
+                       "list":  [
+
+                                ]
+                   },
+    "time":  {
+                 "from":  "2024-01-01T00:00:00.000Z",
+                 "to":  "2026-01-01T00:00:00.000Z"
+             },
+    "timepicker":  {
+
+                   },
+    "timezone":  "America/Chicago",
+    "title":  "Chicago Crime Incident Overview",
+    "uid":  "chicago-crime-overview",
+    "version":  1,
+    "weekStart":  "monday"
+}

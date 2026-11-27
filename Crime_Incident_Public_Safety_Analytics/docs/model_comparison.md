@@ -1,0 +1,2 @@
+# Dimensional model comparison
+Star: fewer joins, simple BI, denormalized dimensions. Snowflake: normalized hierarchies reduce repeated descriptive values and improve hierarchy maintenance but require more joins. Fact constellation: shared dimensions with incident-level and daily-area facts support different grains; aggregate facts must not be joined to incident facts without grain-aware measures. Recommended implemented BI model is star, while constellation aggregate is complementary.
