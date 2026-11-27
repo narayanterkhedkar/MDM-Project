@@ -1,0 +1,26 @@
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Oversized local datasets
+/Crime_Incident_Public_Safety_Analytics/data/raw/source.csv
+/Crime_Incident_Public_Safety_Analytics/data/processed/curated.csv
+
+# Notebook, test, and coverage output
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
